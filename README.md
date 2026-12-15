@@ -84,6 +84,36 @@ rm -rf ~/FLSUN_theme
 
 This puts your previous themes back, or leaves Mainsail's and Fluidd's default look if you didn't have one. The uninstaller keeps the clock-sync service from step 1.
 
+## Kiln OS
+
+On a T1 running [Kiln OS](https://github.com/djvalic/kiln-os), the same repo installs as a Kiln plugin named `flsun_theme`. Nothing from the DeltaKit steps above is needed there: no `install.sh`, no clock-sync service and no Moonraker restart.
+
+### Install
+
+Over SSH as root:
+
+```sh
+cd /data/ad5x/plugins
+su klipper -s /bin/sh -c "git clone https://github.com/DIEHARDave/deltakit-theme.git flsun_theme"
+```
+
+Then run `ENABLE_PLUGIN NAME=flsun_theme` in the Mainsail or Fluidd console and reload the page (Ctrl+F5).
+
+Kiln plugins have no install script, so the plugin's Klipper module (`extras/flsun_theme.py`) does the work each time Klipper starts. It copies `theme/` into the config folder's `.theme` and `kiln-fluidd/` into `.fluidd-theme`, and moves any theme that was there before to `config/flsun_theme_backup`. Mainsail's `navi.json` (custom sidebar links) is kept. After an update, run `RESTART` to pick up new theme files.
+
+Kiln's Fluidd is part of the OS image, so there is no FLSUN preset in Fluidd's theme settings. Instead `kiln-fluidd/custom.css` shows the FLSun logo in Fluidd's top bar and, faintly, in the bottom right corner. It's made from `theme/sidebar-logo.png` by `python3 tools/kiln_fluidd_css.py`.
+
+`FLSUN_THEME` shows the state.
+
+### Uninstall
+
+```text
+FLSUN_THEME_RESTORE
+DISABLE_PLUGIN NAME=flsun_theme
+```
+
+Run `FLSUN_THEME_RESTORE` first: it puts the previous themes back (a `RESTART` before `DISABLE_PLUGIN` would install the FLSUN theme again). Then remove `/data/ad5x/plugins/flsun_theme` if you want the files gone.
+
 ## License
 
 Scripts are licensed under the GNU GPLv3. The theme images come from FLSun's T1 Pro firmware.

@@ -1,0 +1,10 @@
+{
+  "name": "flsun_theme",
+  "description": "FLSUN theme for Mainsail and Fluidd on the FLSun T1 (deltakit-theme)",
+  "version": "0.2.0",
+  "author": "DIEHARDave",
+  "url": "https://github.com/DIEHARDave/deltakit-theme",
+  "requires_os": "1.2",
+  "requires": [],
+  "conflicts": ["ff_themes"]
+}
