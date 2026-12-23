@@ -4,7 +4,8 @@
   "version": "0.2.1",
   "author": "DIEHARDave",
   "url": "https://github.com/DIEHARDave/deltakit-theme",
-  "requires_os": "1.2",
+  "requires_os": "1.22",
+  "devices": ["flsun,t1"],
   "requires": [],
   "conflicts": ["ff_themes"]
 }
