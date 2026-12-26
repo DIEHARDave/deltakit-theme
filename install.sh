@@ -22,27 +22,6 @@ die() { printf '\033[1;31mERROR:\033[0m %s\n' "$*" >&2; exit 1; }
 [ "$(id -u)" -ne 0 ] || die "run as the pi user, not root (sudo is used where needed)"
 [ -f "$MOONRAKER_CONF" ] || die "$MOONRAKER_CONF not found"
 
-# The V400 (Speeder Pad) runs Ubuntu, not the T1's Debian 10 image. Its clock
-# already syncs (NetworkManager/netplan + systemd-timesyncd), its certificates
-# and git https support are intact, and it has no FLSun image to repair, so the
-# prepare.sh fixes and the flsun-timesync boot service are both T1-only. Running
-# prepare.sh there fails (its sudo ntpdate and the Debian-10 armhf git .deb do
-# not apply), which is why the theme install was failing on the V400.
-UBUNTU=""
-grep -qs '^ID=ubuntu' /etc/os-release && UBUNTU=1
-
-if [ -z "$UBUNTU" ]; then
-    # Clock, certificates and git https support, which updates need; see
-    # prepare.sh.
-    "${REPO_DIR}/prepare.sh"
-
-    msg "Installing the boot service that sets the clock"
-    sudo install -m 755 "${REPO_DIR}/system/flsun-timesync" /usr/local/bin/flsun-timesync
-    sudo install -m 644 "${REPO_DIR}/system/flsun-timesync.service" /etc/systemd/system/flsun-timesync.service
-    sudo systemctl daemon-reload
-    sudo systemctl enable flsun-timesync.service > /dev/null 2>&1
-fi
-
 # Links config/$1 to the repo folder $2, first backing up what was there.
 install_theme_dir() {
     local dir="${CONFIG_DIR}/$1" target="${REPO_DIR}/$2"

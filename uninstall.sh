@@ -46,9 +46,6 @@ msg "Removing the update manager entry"
 sed -i '/^\[include flsun_theme\.conf\]/d' "$MOONRAKER_CONF"
 [ -L "${CONFIG_DIR}/flsun_theme.conf" ] && rm -f "${CONFIG_DIR}/flsun_theme.conf"
 
-# The flsun-timesync boot service from prepare.sh is left in place on
-# purpose: a correct clock helps everything else on the printer too.
-
 msg "Restarting Moonraker"
 sudo systemctl restart moonraker
 
