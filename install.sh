@@ -1,5 +1,5 @@
 #!/bin/bash
-# FLSUN_theme installer for the FLSun T1 Pro and the V400 (Speeder Pad).
+# FLSUN_theme installer for the FLSun T1, S1 and V400 (Speeder Pad).
 # Run as the pi user from the cloned repo: ~/FLSUN_theme/install.sh
 # Safe to re-run, e.g. after a FLSun firmware update.
 #
